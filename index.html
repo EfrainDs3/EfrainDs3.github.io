@@ -29,7 +29,9 @@ button:hover,.btn:hover,nav a:hover,.active{background:#ffffff29;transform:trans
 .white:hover{background:#cdddff}
 img,svg{vertical-align:middle;width:18px;height:18px}
 .gh{filter:brightness(0) invert(1);opacity:.76}
-#hero h1+a img{width:26px;height:26px;margin-left:25px;opacity:.55}
+#hero h1,#hero h1+a{vertical-align:middle}
+#hero h1+a{display:inline-flex;margin-left:clamp(10px,1.3vw,18px)}
+#hero h1+a img{width:clamp(28px,3vw,42px);height:auto}
 .ribbon{overflow:hidden;margin:32px -56px 36px;border-block:1px solid #ffffff13;mask-image:linear-gradient(90deg,transparent,black 12% 88%,transparent)}
 #tech{width:max-content;animation:move 28s linear infinite;filter:grayscale(1) brightness(1.55);opacity:.75;padding:11px 0}
 #tech span{display:inline-block;font:bold 14px monospace;margin:0 22px}
@@ -78,7 +80,7 @@ output{display:block;clear:both;padding-top:10px;font-size:14px}
 @media(max-width:850px){
 section{width:92%}nav{top:auto;bottom:10px;left:50%;transform:translateX(-50%);flex-direction:row;flex-wrap:nowrap;background:#0b172bea}nav a:hover:after{display:none}
 #hero .box,.box,.info{padding:26px 20px}#hero .box:after{right:16px;top:16px;width:8px;height:8px}
-#hero p,p{font-size:16px}#hero h1+a img{margin-left:8px;width:20px}
+#hero p,p{font-size:16px}
 h3{font-size:23px}.ribbon{margin:24px -20px}.btn{padding:0 14px;font-size:13px}.row{gap:8px}
 #contacto .box{grid-template-columns:1fr}.bar:before{font-size:14px;left:10px;text-shadow:12px 0 orange,24px 0 green}.bar span{font-size:10px;width:65%}
 .grid{gap:5px}.grid div{padding:10px 4px}#screen main{padding:6% 3%}#screen header{padding:13px}#skills{gap:9px}}
