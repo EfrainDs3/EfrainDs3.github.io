@@ -36,30 +36,34 @@ img,svg{vertical-align:middle;width:18px;height:18px}
 #tech{width:max-content;animation:move 28s linear infinite;filter:grayscale(1) brightness(1.55);opacity:.75;padding:11px 0}
 #tech span{display:inline-block;font:bold 14px monospace;margin:0 22px}
 @keyframes move{to{transform:translateX(-50%)}}
-.row,nav,.tabs,#skills,#dots{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.row,nav,.tabs,#skills{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 nav{position:fixed;left:25px;top:50%;transform:translateY(-50%);flex-direction:column;padding:7px;gap:10px;backdrop-filter:blur(20px);z-index:4;transition:opacity .3s}
-nav a,#dots button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#b8c6d9;position:relative}
+nav a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#b8c6d9;position:relative}
 nav a:hover:after{content:attr(aria-label);position:absolute;left:52px;background:#090b11;border-radius:20px;padding:5px 16px;font:13px monospace}
-#dots,#skills,.tabs{justify-content:center;margin:34px auto;gap:10px}
-#dots button{padding:0;width:9px;height:9px;background:#ffffff55;border:none}
-#dots .active{width:28px;background:white;border-radius:8px;transform:none}
-#card{padding:0;margin-top:46px;border-radius:26px;box-shadow:0 -24px 0 -15px #111117,0 -25px 0 -15px #ffffff55,0 -48px 0 -30px #0c1017,0 -49px 0 -30px #ffffff55}
-.bar{background:#15151a;padding:11px;border-radius:25px 25px 0 0;text-align:center;font:bold 12px monospace;color:#ccc}
-.bar span{display:inline-block;background:#09090d;width:55%;padding:9px;border-radius:8px;overflow-wrap:anywhere}
-.bar:before{content:'●';color:salmon;text-shadow:21px 0 #ffc253,42px 0 #56c957;position:absolute;left:20px;font-size:22px}
-#screen{background:#f5ece1;color:#291b19;border-radius:0 0 20px 20px;overflow:hidden;font-size:clamp(10px,1.25vw,16px);box-shadow:0 16px 30px #0004}
-#screen header{background:var(--tone);color:white;padding:1.3em 6%;font-weight:bold;letter-spacing:.03em}
-header span{float:right;font-weight:400}
-#screen main{padding:4% 7% 6%}
-#screen b{display:block;font-size:1.9em;margin-bottom:.5em}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
-.grid div{background:white;border:1px solid #dde4ec;border-radius:1em;padding:1.4em .9em;box-shadow:0 5px 10px #12253108;border-top:4px solid var(--tone)}
-.grid strong{display:block;color:var(--tone);font-size:1.55em;margin-top:.6em}
-.info{padding:28px}
+#skills,.tabs{justify-content:center;margin:34px auto;gap:10px}
+#project-list{display:flex;gap:8px;justify-content:center;margin:30px auto 22px}
+#project-list button{height:auto;min-height:44px;padding:8px 16px;color:#dac7bc;transition:transform .2s}
+#project-list [aria-pressed=true]{background:#b22120;color:white;border-color:#f76347}
+#card{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:30px;padding:22px;margin:0}
+#preview{display:block;position:relative;cursor:zoom-in}
+#preview img{display:block;width:100%;height:auto;border-radius:5px}
+#preview span{position:absolute;bottom:10px;right:10px;padding:6px 10px;border-radius:5px;background:#100c0deb;color:white;font:bold 12px Arial}
+#preview:hover span,#preview:focus-visible span{background:#b22120}
+.info{padding-right:8px}
+.info h3{font-weight:bold;font-size:clamp(26px,2.4vw,34px)}
 .info .row{margin-top:20px;gap:8px}
-.tag,#card .btn,details a{overflow-wrap:anywhere;background:#ffffff0a;border:1px solid #ffffff20;border-radius:30px;font:bold 13px monospace;padding:8px 14px}
-#card .btn{height:40px;margin-top:25px}
-#card button{height:40px;padding:0 15px;float:right;margin:25px 0 0 8px}
+.tag,details a{overflow-wrap:anywhere;background:#ffffff0a;border:1px solid #ffffff20;border-radius:5px;font:bold 12px monospace;padding:6px 9px}
+#card .btn{height:42px;padding:0 14px;gap:7px}
+#card [hidden]{display:none}
+@media(max-width:980px){
+ #card{grid-template-columns:1fr;gap:20px;padding:14px}
+ #card .info{padding:0 5px 8px}
+}
+@media(max-width:520px){
+ #project-list{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+ #project-list button{font-size:13px;padding:7px 5px}
+ #card .btn{padding:0 10px;font-size:13px}
+}
 details{margin-top:22px;padding:16px;border-radius:22px}
 summary{cursor:pointer}
 details .row{justify-content:center;margin:18px auto}
@@ -81,11 +85,10 @@ form button{float:right}
 output{display:block;clear:both;padding-top:10px;font-size:14px}
 @media(max-width:850px){
 section{width:92%}nav{top:auto;bottom:10px;left:50%;transform:translateX(-50%);flex-direction:row;flex-wrap:nowrap;background:#0b172bea}nav a:hover:after{display:none}
-#hero .box,.box,.info{padding:26px 20px}#hero .box:after{right:16px;top:16px;width:8px;height:8px}
+#hero .box,.box{padding:26px 20px}#hero .box:after{right:16px;top:16px;width:8px;height:8px}
 #hero p,p{font-size:16px}
 h3{font-size:23px}.ribbon{margin:24px -20px}.btn{padding:0 14px;font-size:13px}.row{gap:8px}
-#contacto .box{grid-template-columns:1fr}.bar:before{font-size:14px;left:10px;text-shadow:12px 0 orange,24px 0 green}.bar span{font-size:10px;width:65%}
-.grid{gap:5px}.grid div{padding:10px 4px}#screen main{padding:6% 3%}#screen header{padding:13px}#skills{gap:9px}}
+#contacto .box{grid-template-columns:1fr}#skills{gap:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tech{animation:none}}
 body{background:#090708;color:#fff3df}
 body:before{background:radial-gradient(ellipse at 85% 22%,#86151488,transparent 48%),radial-gradient(ellipse at 10% 95%,#49101488,transparent 43%),#090708}
@@ -103,7 +106,7 @@ small{letter-spacing:.28em}
 small:before,small:after{content:' ✦ ';color:#b63127}
 p,label,nav a,#skills span{color:#dac7bc}
 button,.btn,input,textarea,#skills span,nav a,#card .btn,details a{border-radius:5px}
-.white,.tabs .active,nav .active,#dots .active{background:#b22120;color:white;border-color:#f76347}
+.white,.tabs .active,nav .active{background:#b22120;color:white;border-color:#f76347}
 .white:hover,nav a:hover{background:#d33b2b}
 .ribbon{background:#090607bf}
 #mail{display:block;overflow-wrap:anywhere;font:15px monospace}
@@ -137,13 +140,17 @@ button,.btn,input,textarea,#skills span,nav a,#card .btn,details a{border-radius
 <div class="ribbon"><div id="tech"></div></div>
 <div class="row"><a class="btn white" href="#proyectos">Ver proyectos　→</a><a class="btn" href="#contacto">✉　Contáctame</a></div></div></section>
 <section id="proyectos"><small>PORTAFOLIO</small><h2>Proyectos <em>seleccionados</em></h2>
-<p>Tres aplicaciones que desarrollé para gestionar habitaciones, organizar expedientes y registrar pedidos.</p>
-<div id="dots"></div>
-<div class="box" id="card">
-<div class="bar"><span></span></div><div id="screen"></div>
-<div class="info" aria-live="polite"><h3></h3><p></p><div class="row"></div>
-<button aria-label="Siguiente proyecto" id="next">→</button><button aria-label="Proyecto anterior" id="prev">←</button>
-<a class="btn"><img class="gh" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZyBmaWxsPSIjMTgxNjE2Ij48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTY0IDUuMTAzYy0zMy4zNDcgMC02MC4zODggMjcuMDM1LTYwLjM4OCA2MC4zODggMCAyNi42ODIgMTcuMzAzIDQ5LjMxNyA0MS4yOTcgNTcuMzAzIDMuMDE3LjU2IDQuMTI1LTEuMzEgNC4xMjUtMi45MDUgMC0xLjQ0LS4wNTYtNi4xOTctLjA4Mi0xMS4yNDMtMTYuOCAzLjY1My0yMC4zNDUtNy4xMjUtMjAuMzQ1LTcuMTI1LTIuNzQ3LTYuOTgtNi43MDUtOC44MzYtNi43MDUtOC44MzYtNS40OC0zLjc0OC40MTMtMy42Ny40MTMtMy42NyA2LjA2My40MjUgOS4yNTcgNi4yMjMgOS4yNTcgNi4yMjMgNS4zODYgOS4yMyAxNC4xMjcgNi41NjIgMTcuNTczIDUuMDIuNTQyLTMuOTAzIDIuMTA3LTYuNTY4IDMuODM0LTguMDc2LTEzLjQxMy0xLjUyNS0yNy41MTQtNi43MDQtMjcuNTE0LTI5Ljg0MyAwLTYuNTkzIDIuMzYtMTEuOTggNi4yMjMtMTYuMjEtLjYyOC0xLjUyLTIuNjk1LTcuNjYyLjU4NC0xNS45OCAwIDAgNS4wNy0xLjYyMyAxNi42MSA2LjE5QzUzLjcgMzUgNTguODY3IDM0LjMyNyA2NCAzNC4zMDRjNS4xMy4wMjMgMTAuMy42OTQgMTUuMTI3IDIuMDMzIDExLjUyNi03LjgxMyAxNi41OS02LjE5IDE2LjU5LTYuMTkgMy4yODcgOC4zMTcgMS4yMiAxNC40Ni41OTMgMTUuOTggMy44NzIgNC4yMyA2LjIxNSA5LjYxNyA2LjIxNSAxNi4yMSAwIDIzLjE5NC0xNC4xMjcgMjguMy0yNy41NzQgMjkuNzk2IDIuMTY3IDEuODc0IDQuMDk3IDUuNTUgNC4wOTcgMTEuMTgzIDAgOC4wOC0uMDcgMTQuNTgzLS4wNyAxNi41NzIgMCAxLjYwNyAxLjA4OCAzLjQ5IDQuMTQ4IDIuODk3IDIzLjk4LTcuOTk0IDQxLjI2My0zMC42MjIgNDEuMjYzLTU3LjI5NEMxMjQuMzg4IDMyLjE0IDk3LjM1IDUuMTA0IDY0IDUuMTA0eiIvPjxwYXRoIGQ9Ik0yNi40ODQgOTEuODA2Yy0uMTMzLjMtLjYwNS4zOS0xLjAzNS4xODUtLjQ0LS4xOTYtLjY4NS0uNjA1LS41NDMtLjkwNi4xMy0uMzEuNjAzLS4zOTUgMS4wNC0uMTg4LjQ0LjE5Ny42OS42MS41MzcuOTF6bTIuNDQ2IDIuNzI5Yy0uMjg3LjI2Ny0uODUuMTQzLTEuMjMyLS4yOC0uMzk2LS40Mi0uNDctLjk4My0uMTc3LTEuMjU0LjI5OC0uMjY2Ljg0NC0uMTQgMS4yNC4yOC4zOTQuNDI2LjQ3Mi45ODQuMTcgMS4yNTV6TTMxLjMxMiA5OC4wMTJjLS4zNy4yNTgtLjk3Ni4wMTctMS4zNS0uNTItLjM3LS41MzgtLjM3LTEuMTgzLjAxLTEuNDQuMzczLS4yNTguOTctLjAyNSAxLjM1LjUwNy4zNjguNTQ1LjM2OCAxLjE5LS4wMSAxLjQ1MnptMy4yNjEgMy4zNjFjLS4zMy4zNjUtMS4wMzYuMjY3LTEuNTUyLS4yMy0uNTI3LS40ODctLjY3NC0xLjE4LS4zNDMtMS41NDQuMzM2LS4zNjYgMS4wNDUtLjI2NCAxLjU2NC4yMy41MjcuNDg2LjY4NiAxLjE4LjMzMyAxLjU0M3ptNC41IDEuOTUxYy0uMTQ3LjQ3My0uODI1LjY4OC0xLjUxLjQ4Ni0uNjgzLS4yMDctMS4xMy0uNzYtLjk5LTEuMjM4LjE0LS40NzcuODIzLS43IDEuNTEyLS40ODUuNjgzLjIwNiAxLjEzLjc1Ni45ODggMS4yMzd6bTQuOTQzLjM2MWMuMDE3LjQ5OC0uNTYzLjkxLTEuMjguOTItLjcyMy4wMTctMS4zMDgtLjM4Ny0xLjMxNS0uODc3IDAtLjUwMy41NjgtLjkxIDEuMjktLjkyNC43MTctLjAxMyAxLjMwNi4zODcgMS4zMDYuODh6bTQuNTk4LS43ODJjLjA4Ni40ODUtLjQxMy45ODQtMS4xMjYgMS4xMTctLjcuMTMtMS4zNS0uMTcyLTEuNDQtLjY1My0uMDg2LS40OTguNDIyLS45OTcgMS4xMjItMS4xMjYuNzE0LS4xMjMgMS4zNTQuMTcgMS40NDQuNjYzem0wIDAiLz48L2c+PC9zdmc+" alt="">Código</a></div></div>
+<div id="project-list" role="group" aria-label="Elegir proyecto"></div>
+<article class="box" id="card">
+ <a id="preview" target="_blank" rel="noopener"><img alt=""><span>Ampliar ↗</span></a>
+ <div class="info" aria-live="polite">
+  <h3></h3><p></p><div class="row" id="tags"></div>
+  <div class="row">
+   <a id="demo" class="btn white" target="_blank" rel="noopener" hidden>Probar demo ↗</a>
+   <a id="source" class="btn" target="_blank" rel="noopener">Código</a>
+  </div>
+ </div>
+</article>
 <details><summary>Todos mis repositorios</summary><div class="row"><select aria-label="Lenguaje"><option value="">Todos los lenguajes</option></select></div><div class="row" id="repos"></div></details>
 </section>
 <section id="habilidades"><small>HABILIDADES</small><h2>Mi ecosistema <em>tecnológico</em></h2><p>Los lenguajes, frameworks y herramientas que uso en mis proyectos.</p>
@@ -184,21 +191,49 @@ document.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>{
 });
 $('.tabs button').click();
 const slides=[
-['HoteleriaSistem','Hospeda','Aplicación para administrar un hotel en Perú. Usa la hora de Lima y registra los importes en céntimos para evitar errores de redondeo.','React Node.js SQLite Docker','#7a1719','Habitaciones',['101|Disponible','102|Ocupada','103|Limpieza']],
-['TramiteEscolar','Trámite Escolar','Sistema local para registrar expedientes, derivarlos entre áreas y cerrar cada trámite con una respuesta. Utiliza datos ficticios de la I.E. Santa Rosa.','Python Flask PostgreSQL Docker','#50242a','Mesa de partes',['Recibidos|24','En trámite|08','Cerrados|16']],
-['Sushi-Inka.web','Sushi Inka','Punto de venta para un restaurante. La interfaz en React se comunica con una API REST desarrollada con Java 21 y Spring Boot.','Java Spring React MariaDB','#a63732','Nuevo pedido',['Maki clásico|S/ 24','Nigiri|S/ 18','Temaki|S/ 16']]];
-function show(i){
- const [repo,title,desc,tags,color,head,items]=slides[i];
- $('.bar span').textContent='github.com/EfrainDs3/'+repo;
- $('#screen').style.setProperty('--tone',color);
- $('#screen').innerHTML='<header><span>Vista ilustrativa</span>'+title+'</header><main><b>'+head+'</b><div class="grid">'+items.map(x=>'<div>'+x.replace('|','<strong>')+'</strong></div>').join('')+'</div></main>';
- $('.info h3').textContent=title;$('.info p').textContent=desc;$('.info a').href=git+repo;
- $('.info .row').innerHTML=tags.split(' ').map(n=>'<span class="tag">'+icon(n)+n+'</span>').join('');
- $('#dots').replaceChildren();
- slides.forEach((s,j)=>{const b=document.createElement('button');b.ariaLabel=s[1];b.classList.toggle('active',i===j);b.onclick=()=>show(j);$('#dots').append(b)});
- $('#next').onclick=()=>show((i+1)%3);$('#prev').onclick=()=>show((i+2)%3)
+ {
+  repo:'ExpedienteVisualJusticiaJusta',title:'Expediente Visual',
+  desc:'Organiza las actuaciones de un expediente por etapas, compara fuentes y prepara el guion de una audiencia. La demo permite explorar un caso ficticio y guardar notas en el navegador.',
+  tags:['JavaScript','Python','Flask','PostgreSQL'],
+  image:'proyectos/expediente.png',alt:'Vista general del expediente de demostración con sus etapas y actuaciones',
+  demo:'https://efrainds3.github.io/ExpedienteVisualJusticiaJusta/dist/'
+ },
+ {
+  repo:'HoteleriaSistem',title:'Hospeda',
+  desc:'El equipo de recepción puede consultar la ocupación del hotel, registrar reservas y coordinar la limpieza de habitaciones desde un mismo panel.',
+  tags:['React','Node.js','SQLite','Docker'],
+  image:'proyectos/hospeda.png',alt:'Lista de habitaciones en la demo de Hospeda con su capacidad, tarifa y estado'
+ },
+ {
+  repo:'AquisitoBroster',title:'Aquicito Broaster',
+  desc:'Sistema de ventas e inventario para un restaurante. Cada integrante del equipo tiene acceso a las funciones que necesita en caja, cocina o almacén.',
+  tags:['React','Java','Spring'],
+  image:'proyectos/aquicito.png',alt:'Pantalla de acceso de Aquicito Broaster con los módulos disponibles para cada rol'
+ }
+];
+const projectList=$('#project-list');
+function showProject(index){
+ const project=slides[index];
+ for(const button of projectList.children)button.setAttribute('aria-pressed',button===projectList.children[index]);
+ $('#preview').href=project.image;
+ $('#preview img').alt=project.alt;
+ $('#preview img').src=project.image;
+ $('.info h3').textContent=project.title;
+ $('.info p').textContent=project.desc;
+ $('#source').href=git+project.repo;
+ $('#demo').hidden=!project.demo;
+ if(project.demo)$('#demo').href=project.demo;
+ else $('#demo').removeAttribute('href');
+ $('#tags').innerHTML=project.tags.map(n=>'<span class="tag">'+icon(n)+n+'</span>').join('');
 }
-show(0);
+for(const [index,project] of slides.entries()){
+ const button=document.createElement('button');
+ button.textContent=project.title;
+ button.onclick=()=>showProject(index);
+ projectList.append(button);
+}
+$('#source').innerHTML=icon('GitHub')+'Código';
+showProject(0);
 
 $('form').onsubmit=async e=>{
  e.preventDefault();const [n,m,t]=$('form').elements;
@@ -207,12 +242,12 @@ $('form').onsubmit=async e=>{
  $('output').textContent='Si no se abre tu aplicación de correo, copia la dirección de contacto.';
 };
 const proyectos=[
+['CalculadoraDePlazosJusticiaJusta','Kotlin','Calculadora de plazos'],
 ['TramiteEscolar','Python','Trámites escolares'],
 ['HoteleriaSistem','JavaScript','Sistema de hotelería'],
 ['Sushi-Inka.web','Java','Sitio web de Sushi Inka'],
 ['ExpedienteVisualJusticiaJusta','Python','Expediente visual · Justicia Justa'],
 ['AquisitoBroster','Java','Aquisito Broster'],
-['MI-WEB-UFC','CSS','Diseño web sobre UFC'],
 ['Pacman.v1','Python','Juego de laberinto'],
 ['Practica-Lp3','Java','Prácticas de programación']
 ];
