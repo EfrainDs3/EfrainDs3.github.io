@@ -81,6 +81,15 @@ select{background:#122035;height:38px}
 #skills img{width:35px;height:35px}
 #skills.tools span{width:88px;padding-inline:4px}
 @media(max-width:650px){#skills.tools{max-width:300px}}
+#clientes{min-height:0;scroll-margin-top:max(0px,50svh - 245px)}
+#clientes h2{text-wrap:balance;font-size:clamp(30px,7.8vw,48px)}
+.clients{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,32px);width:min(100%,620px);margin:42px auto 0}
+.clients figure{margin:0}
+.client-logo{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden;aspect-ratio:2/1;border-radius:12px;background:#fff}
+.client-logo img{width:100%;height:100%;object-fit:contain}
+.client-logo.algoritmia img{width:78%;height:68%;padding:4%;border-radius:4px;background:#1e0c1a}
+.client-logo.justicia img{object-fit:cover}
+.clients figcaption{margin-top:12px;font:bold clamp(13px,2vw,16px) Arial;color:#dac7bc}
 #contacto .box{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 label{display:block;font:bold 14px Arial;color:#bac7d8}
 input,textarea{width:100%;margin:9px 0 22px;background:#ffffff0a;color:white;font:16px Arial;border:1px solid #ffffff20;border-radius:16px;padding:17px}
@@ -160,6 +169,20 @@ button,.btn,input,textarea,#skills span,nav a,#card .btn,details a{border-radius
 </section>
 <section id="habilidades"><small>HABILIDADES</small><h2>Mi ecosistema <em>tecnológico</em></h2><p>Los lenguajes, frameworks y herramientas que uso en mis proyectos.</p>
 <div class="tabs"><button>Tecnologías</button><button>Herramientas</button></div><div id="skills"></div></section>
+<section id="clientes" aria-labelledby="clientes-titulo">
+ <small>CLIENTES</small>
+ <h2 id="clientes-titulo">Empresas que confiaron en <em>mi trabajo</em></h2>
+ <div class="clients">
+  <figure>
+   <div class="client-logo algoritmia"><img src="clientes/algoritmia-juridica.png" alt=""></div>
+   <figcaption>AlgoritmIA Jurídica</figcaption>
+  </figure>
+  <figure>
+   <div class="client-logo justicia"><img src="clientes/justicia-justa.png" alt=""></div>
+   <figcaption>Justicia Justa</figcaption>
+  </figure>
+ </div>
+</section>
 <section id="contacto"><small>CONTACTO</small><h2>¿Tienes un proyecto <em>en mente?</em></h2><p>Cuéntame qué quieres construir.</p>
 <div class="box"><div><h3>Contáctame</h3><p>Escríbeme directamente o prepara un mensaje con el formulario y confirma el envío en tu aplicación de correo.</p><a id="mail" href="mailto:santiagotorresmurrieta@gmail.com">santiagotorresmurrieta@gmail.com</a>
 <a class="btn" href="https://github.com/EfrainDs3"><img class="gh" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZyBmaWxsPSIjMTgxNjE2Ij48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTY0IDUuMTAzYy0zMy4zNDcgMC02MC4zODggMjcuMDM1LTYwLjM4OCA2MC4zODggMCAyNi42ODIgMTcuMzAzIDQ5LjMxNyA0MS4yOTcgNTcuMzAzIDMuMDE3LjU2IDQuMTI1LTEuMzEgNC4xMjUtMi45MDUgMC0xLjQ0LS4wNTYtNi4xOTctLjA4Mi0xMS4yNDMtMTYuOCAzLjY1My0yMC4zNDUtNy4xMjUtMjAuMzQ1LTcuMTI1LTIuNzQ3LTYuOTgtNi43MDUtOC44MzYtNi43MDUtOC44MzYtNS40OC0zLjc0OC40MTMtMy42Ny40MTMtMy42NyA2LjA2My40MjUgOS4yNTcgNi4yMjMgOS4yNTcgNi4yMjMgNS4zODYgOS4yMyAxNC4xMjcgNi41NjIgMTcuNTczIDUuMDIuNTQyLTMuOTAzIDIuMTA3LTYuNTY4IDMuODM0LTguMDc2LTEzLjQxMy0xLjUyNS0yNy41MTQtNi43MDQtMjcuNTE0LTI5Ljg0MyAwLTYuNTkzIDIuMzYtMTEuOTggNi4yMjMtMTYuMjEtLjYyOC0xLjUyLTIuNjk1LTcuNjYyLjU4NC0xNS45OCAwIDAgNS4wNy0xLjYyMyAxNi42MSA2LjE5QzUzLjcgMzUgNTguODY3IDM0LjMyNyA2NCAzNC4zMDRjNS4xMy4wMjMgMTAuMy42OTQgMTUuMTI3IDIuMDMzIDExLjUyNi03LjgxMyAxNi41OS02LjE5IDE2LjU5LTYuMTkgMy4yODcgOC4zMTcgMS4yMiAxNC40Ni41OTMgMTUuOTggMy44NzIgNC4yMyA2LjIxNSA5LjYxNyA2LjIxNSAxNi4yMSAwIDIzLjE5NC0xNC4xMjcgMjguMy0yNy41NzQgMjkuNzk2IDIuMTY3IDEuODc0IDQuMDk3IDUuNTUgNC4wOTcgMTEuMTgzIDAgOC4wOC0uMDcgMTQuNTgzLS4wNyAxNi41NzIgMCAxLjYwNyAxLjA4OCAzLjQ5IDQuMTQ4IDIuODk3IDIzLjk4LTcuOTk0IDQxLjI2My0zMC42MjIgNDEuMjYzLTU3LjI5NEMxMjQuMzg4IDMyLjE0IDk3LjM1IDUuMTA0IDY0IDUuMTA0eiIvPjxwYXRoIGQ9Ik0yNi40ODQgOTEuODA2Yy0uMTMzLjMtLjYwNS4zOS0xLjAzNS4xODUtLjQ0LS4xOTYtLjY4NS0uNjA1LS41NDMtLjkwNi4xMy0uMzEuNjAzLS4zOTUgMS4wNC0uMTg4LjQ0LjE5Ny42OS42MS41MzcuOTF6bTIuNDQ2IDIuNzI5Yy0uMjg3LjI2Ny0uODUuMTQzLTEuMjMyLS4yOC0uMzk2LS40Mi0uNDctLjk4My0uMTc3LTEuMjU0LjI5OC0uMjY2Ljg0NC0uMTQgMS4yNC4yOC4zOTQuNDI2LjQ3Mi45ODQuMTcgMS4yNTV6TTMxLjMxMiA5OC4wMTJjLS4zNy4yNTgtLjk3Ni4wMTctMS4zNS0uNTItLjM3LS41MzgtLjM3LTEuMTgzLjAxLTEuNDQuMzczLS4yNTguOTctLjAyNSAxLjM1LjUwNy4zNjguNTQ1LjM2OCAxLjE5LS4wMSAxLjQ1MnptMy4yNjEgMy4zNjFjLS4zMy4zNjUtMS4wMzYuMjY3LTEuNTUyLS4yMy0uNTI3LS40ODctLjY3NC0xLjE4LS4zNDMtMS41NDQuMzM2LS4zNjYgMS4wNDUtLjI2NCAxLjU2NC4yMy41MjcuNDg2LjY4NiAxLjE4LjMzMyAxLjU0M3ptNC41IDEuOTUxYy0uMTQ3LjQ3My0uODI1LjY4OC0xLjUxLjQ4Ni0uNjgzLS4yMDctMS4xMy0uNzYtLjk5LTEuMjM4LjE0LS40NzcuODIzLS43IDEuNTEyLS40ODUuNjgzLjIwNiAxLjEzLjc1Ni45ODggMS4yMzd6bTQuOTQzLjM2MWMuMDE3LjQ5OC0uNTYzLjkxLTEuMjguOTItLjcyMy4wMTctMS4zMDgtLjM4Ny0xLjMxNS0uODc3IDAtLjUwMy41NjgtLjkxIDEuMjktLjkyNC43MTctLjAxMyAxLjMwNi4zODcgMS4zMDYuODh6bTQuNTk4LS43ODJjLjA4Ni40ODUtLjQxMy45ODQtMS4xMjYgMS4xMTctLjcuMTMtMS4zNS0uMTcyLTEuNDQtLjY1My0uMDg2LS40OTguNDIyLS45OTcgMS4xMjItMS4xMjYuNzE0LS4xMjMgMS4zNTQuMTcgMS40NDQuNjYzem0wIDAiLz48L2c+PC9zdmc+" alt="">@EfrainDs3 ↗</a></div>
@@ -178,9 +201,9 @@ const icon=n=>{
  const src=icons[n]||aiTools[n];
  return src?'<img alt="" class="'+(n==='GitHub'?'gh':'')+'" src="'+src+'"> ':'';
 };
-const paths=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z','M2 8L12 3L22 8L12 13ZM2 12L12 17L22 12M2 16L12 21L22 16','M2 4H22V20H2ZM2 5L12 13L22 5'];
+const paths=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z','M2 8L12 3L22 8L12 13ZM2 12L12 17L22 12M2 16L12 21L22 16','M2 21V19Q2 14 8 14H10Q16 14 16 19V21M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M16 3A4 4 0 0 1 16 11M18 14Q22 15 22 19V21','M2 4H22V20H2ZM2 5L12 13L22 5'];
 document.querySelectorAll('section').forEach((s,i)=>{
- const a=document.createElement('a');a.href='#'+s.id;a.ariaLabel=['Inicio','Proyectos','Habilidades','Contacto'][i];
+ const a=document.createElement('a');a.href='#'+s.id;a.ariaLabel=['Inicio','Proyectos','Habilidades','Clientes','Contacto'][i];
  a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+paths[i]+'"/></svg>';
  $('nav').append(a);
  new IntersectionObserver(([e])=>a.classList.toggle('active',e.isIntersecting),{rootMargin:'-'+Math.floor(innerHeight*.45)+'px 0px'}).observe(s)
