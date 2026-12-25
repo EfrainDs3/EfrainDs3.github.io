@@ -90,6 +90,24 @@ select{background:#122035;height:38px}
 .client-logo.algoritmia img{width:78%;height:68%;padding:4%;border-radius:4px;background:#1e0c1a}
 .client-logo.justicia img{object-fit:cover}
 .clients figcaption{margin-top:12px;font:bold clamp(13px,2vw,16px) Arial;color:#dac7bc}
+#servicios{text-align:left}
+#servicios h2{text-wrap:balance}
+#servicios>p{margin-left:0;max-width:610px}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.services article{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:24px;padding:28px 22px;border:1px solid #ad655666;border-radius:12px;background:linear-gradient(145deg,#241618ed,#140e10f5)}
+.services span{display:block;font-size:30px;line-height:1.2}
+.services h3{margin:19px 0 10px;font:bold 19px/1.25 Arial,sans-serif;text-wrap:balance}
+.services p{margin:0;font-size:16px}
+.services ul{margin:0;padding:16px 0 0;border-top:1px solid #ffd2a729;list-style:none;font-size:15px;line-height:1.4}
+.services li{display:flex;gap:9px}
+.services li+li{margin-top:6px}
+.services li:before{content:'';flex:none;width:5px;height:10px;margin:3px 3px 0 2px;border:solid #ff846b;border-width:0 2px 2px 0;transform:rotate(42deg)}
+@media(max-width:1150px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .services{grid-template-columns:1fr;margin-top:28px}
+ .services article{padding:22px;row-gap:18px}
+ .services h3{margin-top:14px}
+}
 #contacto .box{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 label{display:block;font:bold 14px Arial;color:#bac7d8}
 input,textarea{width:100%;margin:9px 0 22px;background:#ffffff0a;color:white;font:16px Arial;border:1px solid #ffffff20;border-radius:16px;padding:17px}
@@ -183,6 +201,63 @@ button,.btn,input,textarea,#skills span,nav a,#card .btn,details a{border-radius
   </figure>
  </div>
 </section>
+<section id="servicios" aria-labelledby="servicios-titulo">
+ <small>SERVICIOS</small>
+ <h2 id="servicios-titulo">¿En qué puedo <em>ayudarte?</em></h2>
+ <p>Desarrollo sistemas nuevos y me encargo de mejorar y mantener los que tu empresa ya usa.</p>
+ <div class="services">
+  <article>
+   <div>
+    <span aria-hidden="true">🧩</span>
+    <h3>Desarrollo a medida</h3>
+    <p>Creo aplicaciones que se adaptan a tu forma de trabajar, desde la gestión de clientes hasta el control de inventario.</p>
+   </div>
+   <ul>
+    <li>Aplicaciones web</li>
+    <li>ERP y CRM</li>
+    <li>Plataformas SaaS</li>
+    <li>Integración con WhatsApp Business</li>
+   </ul>
+  </article>
+  <article>
+   <div>
+    <span aria-hidden="true">🔧</span>
+    <h3>Mejora de sistemas existentes</h3>
+    <p>Reviso tu sistema, corrijo errores y agrego las funciones que necesitas, aunque lo haya desarrollado otro equipo.</p>
+   </div>
+   <ul>
+    <li>Sistemas heredados</li>
+    <li>Nuevos módulos</li>
+    <li>Migración de versiones</li>
+   </ul>
+  </article>
+  <article>
+   <div>
+    <span aria-hidden="true">🛠️</span>
+    <h3>Soporte y mantenimiento</h3>
+    <p>Resuelvo incidencias y aplico actualizaciones de seguridad para mantener tu sistema al día.</p>
+   </div>
+   <ul>
+    <li>Corrección de errores</li>
+    <li>Actualizaciones de WordPress y Joomla</li>
+    <li>Soporte continuo</li>
+   </ul>
+  </article>
+  <article>
+   <div>
+    <span aria-hidden="true">🚀</span>
+    <h3>Implementación</h3>
+    <p>Configuro el servidor y la base de datos, despliego la aplicación y compruebo que tu equipo pueda usarla.</p>
+   </div>
+   <ul>
+    <li>Servidores Ubuntu</li>
+    <li>Bases de datos</li>
+    <li>Puesta en producción</li>
+    <li>Asesoría en redes y servidores</li>
+   </ul>
+  </article>
+ </div>
+</section>
 <section id="contacto"><small>CONTACTO</small><h2>¿Tienes un proyecto <em>en mente?</em></h2><p>Cuéntame qué quieres construir.</p>
 <div class="box"><div><h3>Contáctame</h3><p>Escríbeme directamente o prepara un mensaje con el formulario y confirma el envío en tu aplicación de correo.</p><a id="mail" href="mailto:santiagotorresmurrieta@gmail.com">santiagotorresmurrieta@gmail.com</a>
 <a class="btn" href="https://github.com/EfrainDs3"><img class="gh" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZyBmaWxsPSIjMTgxNjE2Ij48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTY0IDUuMTAzYy0zMy4zNDcgMC02MC4zODggMjcuMDM1LTYwLjM4OCA2MC4zODggMCAyNi42ODIgMTcuMzAzIDQ5LjMxNyA0MS4yOTcgNTcuMzAzIDMuMDE3LjU2IDQuMTI1LTEuMzEgNC4xMjUtMi45MDUgMC0xLjQ0LS4wNTYtNi4xOTctLjA4Mi0xMS4yNDMtMTYuOCAzLjY1My0yMC4zNDUtNy4xMjUtMjAuMzQ1LTcuMTI1LTIuNzQ3LTYuOTgtNi43MDUtOC44MzYtNi43MDUtOC44MzYtNS40OC0zLjc0OC40MTMtMy42Ny40MTMtMy42NyA2LjA2My40MjUgOS4yNTcgNi4yMjMgOS4yNTcgNi4yMjMgNS4zODYgOS4yMyAxNC4xMjcgNi41NjIgMTcuNTczIDUuMDIuNTQyLTMuOTAzIDIuMTA3LTYuNTY4IDMuODM0LTguMDc2LTEzLjQxMy0xLjUyNS0yNy41MTQtNi43MDQtMjcuNTE0LTI5Ljg0MyAwLTYuNTkzIDIuMzYtMTEuOTggNi4yMjMtMTYuMjEtLjYyOC0xLjUyLTIuNjk1LTcuNjYyLjU4NC0xNS45OCAwIDAgNS4wNy0xLjYyMyAxNi42MSA2LjE5QzUzLjcgMzUgNTguODY3IDM0LjMyNyA2NCAzNC4zMDRjNS4xMy4wMjMgMTAuMy42OTQgMTUuMTI3IDIuMDMzIDExLjUyNi03LjgxMyAxNi41OS02LjE5IDE2LjU5LTYuMTkgMy4yODcgOC4zMTcgMS4yMiAxNC40Ni41OTMgMTUuOTggMy44NzIgNC4yMyA2LjIxNSA5LjYxNyA2LjIxNSAxNi4yMSAwIDIzLjE5NC0xNC4xMjcgMjguMy0yNy41NzQgMjkuNzk2IDIuMTY3IDEuODc0IDQuMDk3IDUuNTUgNC4wOTcgMTEuMTgzIDAgOC4wOC0uMDcgMTQuNTgzLS4wNyAxNi41NzIgMCAxLjYwNyAxLjA4OCAzLjQ5IDQuMTQ4IDIuODk3IDIzLjk4LTcuOTk0IDQxLjI2My0zMC42MjIgNDEuMjYzLTU3LjI5NEMxMjQuMzg4IDMyLjE0IDk3LjM1IDUuMTA0IDY0IDUuMTA0eiIvPjxwYXRoIGQ9Ik0yNi40ODQgOTEuODA2Yy0uMTMzLjMtLjYwNS4zOS0xLjAzNS4xODUtLjQ0LS4xOTYtLjY4NS0uNjA1LS41NDMtLjkwNi4xMy0uMzEuNjAzLS4zOTUgMS4wNC0uMTg4LjQ0LjE5Ny42OS42MS41MzcuOTF6bTIuNDQ2IDIuNzI5Yy0uMjg3LjI2Ny0uODUuMTQzLTEuMjMyLS4yOC0uMzk2LS40Mi0uNDctLjk4My0uMTc3LTEuMjU0LjI5OC0uMjY2Ljg0NC0uMTQgMS4yNC4yOC4zOTQuNDI2LjQ3Mi45ODQuMTcgMS4yNTV6TTMxLjMxMiA5OC4wMTJjLS4zNy4yNTgtLjk3Ni4wMTctMS4zNS0uNTItLjM3LS41MzgtLjM3LTEuMTgzLjAxLTEuNDQuMzczLS4yNTguOTctLjAyNSAxLjM1LjUwNy4zNjguNTQ1LjM2OCAxLjE5LS4wMSAxLjQ1MnptMy4yNjEgMy4zNjFjLS4zMy4zNjUtMS4wMzYuMjY3LTEuNTUyLS4yMy0uNTI3LS40ODctLjY3NC0xLjE4LS4zNDMtMS41NDQuMzM2LS4zNjYgMS4wNDUtLjI2NCAxLjU2NC4yMy41MjcuNDg2LjY4NiAxLjE4LjMzMyAxLjU0M3ptNC41IDEuOTUxYy0uMTQ3LjQ3My0uODI1LjY4OC0xLjUxLjQ4Ni0uNjgzLS4yMDctMS4xMy0uNzYtLjk5LTEuMjM4LjE0LS40NzcuODIzLS43IDEuNTEyLS40ODUuNjgzLjIwNiAxLjEzLjc1Ni45ODggMS4yMzd6bTQuOTQzLjM2MWMuMDE3LjQ5OC0uNTYzLjkxLTEuMjguOTItLjcyMy4wMTctMS4zMDgtLjM4Ny0xLjMxNS0uODc3IDAtLjUwMy41NjgtLjkxIDEuMjktLjkyNC43MTctLjAxMyAxLjMwNi4zODcgMS4zMDYuODh6bTQuNTk4LS43ODJjLjA4Ni40ODUtLjQxMy45ODQtMS4xMjYgMS4xMTctLjcuMTMtMS4zNS0uMTcyLTEuNDQtLjY1My0uMDg2LS40OTguNDIyLS45OTcgMS4xMjItMS4xMjYuNzE0LS4xMjMgMS4zNTQuMTcgMS40NDQuNjYzem0wIDAiLz48L2c+PC9zdmc+" alt="">@EfrainDs3 ↗</a></div>
@@ -201,10 +276,18 @@ const icon=n=>{
  const src=icons[n]||aiTools[n];
  return src?'<img alt="" class="'+(n==='GitHub'?'gh':'')+'" src="'+src+'"> ':'';
 };
-const paths=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z','M2 8L12 3L22 8L12 13ZM2 12L12 17L22 12M2 16L12 21L22 16','M2 21V19Q2 14 8 14H10Q16 14 16 19V21M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M16 3A4 4 0 0 1 16 11M18 14Q22 15 22 19V21','M2 4H22V20H2ZM2 5L12 13L22 5'];
-document.querySelectorAll('section').forEach((s,i)=>{
- const a=document.createElement('a');a.href='#'+s.id;a.ariaLabel=['Inicio','Proyectos','Habilidades','Clientes','Contacto'][i];
- a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+paths[i]+'"/></svg>';
+const navigation={
+ hero:['Inicio','M3 10L12 3L21 10V21H15V14H9V21H3Z'],
+ proyectos:['Proyectos','M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z'],
+ habilidades:['Habilidades','M2 8L12 3L22 8L12 13ZM2 12L12 17L22 12M2 16L12 21L22 16'],
+ clientes:['Clientes','M2 21V19Q2 14 8 14H10Q16 14 16 19V21M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M16 3A4 4 0 0 1 16 11M18 14Q22 15 22 19V21'],
+ servicios:['Servicios','M3 7H21Q22 7 22 9V19Q22 21 20 21H4Q2 21 2 19V9Q2 7 3 7ZM8 7V4Q8 3 9 3H15Q16 3 16 4V7M2 12Q12 16 22 12M12 12V16'],
+ contacto:['Contacto','M2 4H22V20H2ZM2 5L12 13L22 5']
+};
+document.querySelectorAll('section').forEach(s=>{
+ const [label,path]=navigation[s.id];
+ const a=document.createElement('a');a.href='#'+s.id;a.ariaLabel=label;
+ a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+path+'"/></svg>';
  $('nav').append(a);
  new IntersectionObserver(([e])=>a.classList.toggle('active',e.isIntersecting),{rootMargin:'-'+Math.floor(innerHeight*.45)+'px 0px'}).observe(s)
 });
