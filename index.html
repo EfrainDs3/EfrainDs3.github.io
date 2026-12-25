@@ -45,10 +45,15 @@ nav a:hover:after{content:attr(aria-label);position:absolute;left:52px;backgroun
 #project-list button{height:auto;min-height:44px;padding:8px 16px;color:#dac7bc;transition:transform .2s}
 #project-list [aria-pressed=true]{background:#b22120;color:white;border-color:#f76347}
 #card{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:30px;padding:22px;margin:0}
-#preview{display:block;position:relative;cursor:zoom-in}
+#preview{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(10px,2vw,24px);justify-content:center}
+#preview a{display:block;position:relative;cursor:zoom-in}
 #preview img{display:block;width:100%;height:auto;border-radius:5px}
 #preview span{position:absolute;bottom:10px;right:10px;padding:6px 10px;border-radius:5px;background:#100c0deb;color:white;font:bold 12px Arial}
-#preview:hover span,#preview:focus-visible span{background:#b22120}
+#preview.portrait{grid-auto-columns:minmax(0,205px)}
+@media(min-width:981px){#card:has(.portrait){grid-template-columns:1.15fr 1fr}}
+#preview.portrait img{border-radius:12px;outline:1px solid #ffffff24}
+#preview.portrait span{position:static;display:block;margin:8px auto 0;width:fit-content;text-align:center;color:#fff3df;background:#ffffff0a}
+#preview a:hover span,#preview a:focus-visible span{background:#b22120}
 .info{padding-right:8px}
 .info h3{font-weight:bold;font-size:clamp(26px,2.4vw,34px)}
 .info .row{margin-top:20px;gap:8px}
@@ -142,7 +147,7 @@ button,.btn,input,textarea,#skills span,nav a,#card .btn,details a{border-radius
 <section id="proyectos"><small>PORTAFOLIO</small><h2>Proyectos <em>seleccionados</em></h2>
 <div id="project-list" role="group" aria-label="Elegir proyecto"></div>
 <article class="box" id="card">
- <a id="preview" target="_blank" rel="noopener"><img alt=""><span>Ampliar ↗</span></a>
+ <div id="preview"></div>
  <div class="info" aria-live="polite">
   <h3></h3><p></p><div class="row" id="tags"></div>
   <div class="row">
@@ -195,29 +200,45 @@ const slides=[
   repo:'ExpedienteVisualJusticiaJusta',title:'Expediente Visual',
   desc:'Organiza las actuaciones de un expediente por etapas, compara fuentes y prepara el guion de una audiencia. La demo permite explorar un caso ficticio y guardar notas en el navegador.',
   tags:['JavaScript','Python','Flask','PostgreSQL'],
-  image:'proyectos/expediente.png',alt:'Vista general del expediente de demostración con sus etapas y actuaciones',
+  captures:[{src:'proyectos/expediente.png',alt:'Vista general del expediente de demostración con sus etapas y actuaciones'}],
   demo:'https://efrainds3.github.io/ExpedienteVisualJusticiaJusta/dist/'
  },
  {
   repo:'HoteleriaSistem',title:'Hospeda',
   desc:'El equipo de recepción puede consultar la ocupación del hotel, registrar reservas y coordinar la limpieza de habitaciones desde un mismo panel.',
   tags:['React','Node.js','SQLite','Docker'],
-  image:'proyectos/hospeda.png',alt:'Lista de habitaciones en la demo de Hospeda con su capacidad, tarifa y estado'
+  captures:[{src:'proyectos/hospeda.png',alt:'Lista de habitaciones en la demo de Hospeda con su capacidad, tarifa y estado'}]
  },
  {
-  repo:'AquisitoBroster',title:'Aquicito Broaster',
-  desc:'Sistema de ventas e inventario para un restaurante. Cada integrante del equipo tiene acceso a las funciones que necesita en caja, cocina o almacén.',
-  tags:['React','Java','Spring'],
-  image:'proyectos/aquicito.png',alt:'Pantalla de acceso de Aquicito Broaster con los módulos disponibles para cada rol'
+  repo:'CalculadoraDePlazosJusticiaJusta',title:'Calculadora de Plazos',
+  desc:'Aplicación Android de AlgoritmIA Jurídica para calcular plazos procesales en Perú. Funciona sin conexión y muestra la fecha de vencimiento, los días restantes y el detalle de las prórrogas.',
+  tags:['Android','Kotlin','Jetpack Compose'],
+  portrait:true,
+  captures:[
+   {src:'proyectos/plazos-formulario.png',label:'Formulario',alt:'Calculadora de Plazos Procesales en modo claro con la etapa, la fecha y los días concedidos'},
+   {src:'proyectos/plazos-resultado.png',label:'Resultado',alt:'Cuadro de plazos en modo oscuro con el vencimiento original y la fecha tras la prórroga'}
+  ]
  }
 ];
 const projectList=$('#project-list');
 function showProject(index){
  const project=slides[index];
  for(const button of projectList.children)button.setAttribute('aria-pressed',button===projectList.children[index]);
- $('#preview').href=project.image;
- $('#preview img').alt=project.alt;
- $('#preview img').src=project.image;
+ const preview=$('#preview');
+ preview.classList.toggle('portrait',!!project.portrait);
+ preview.replaceChildren(...project.captures.map(({src,alt,label})=>{
+  const link=document.createElement('a');
+  link.href=src;
+  link.target='_blank';
+  link.rel='noopener';
+  const img=new Image();
+  img.alt=alt;
+  img.src=src;
+  const caption=document.createElement('span');
+  caption.textContent=(label||'Ampliar')+' ↗';
+  link.append(img,caption);
+  return link;
+ }));
  $('.info h3').textContent=project.title;
  $('.info p').textContent=project.desc;
  $('#source').href=git+project.repo;
